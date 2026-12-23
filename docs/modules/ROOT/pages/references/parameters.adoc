@@ -10,6 +10,18 @@ default:: `lieutenant`
 
 The namespace in which to deploy this component.
 
+== `cluster_validate_update_policy.enabled`
+
+[horizontal]
+type:: bool
+default:: `true`
+
+Deploy a ValidatingAdmissionPolicy and binding that:
+* Prevents changing or removing the `syn.tools/tenant` label and a non-empty `spec.tenantRef.name` after they are set on Cluster and GitRepo resources in the Lieutenant namespace.
+* Changes to `spec.gitRepoURL` and `spec.gitRepoTemplate` on Cluster resources require permission to update the `syn.tools` `clusters/gitrepo` subresource.
+
+This policy requires Kubernetes 1.30 or later.
+
 == `images`
 
 [horizontal]

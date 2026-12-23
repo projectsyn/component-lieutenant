@@ -1,0 +1,12 @@
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: lieutenant-tenant-immutability-lieutenant
+spec:
+  matchResources:
+    namespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: lieutenant
+  policyName: lieutenant-tenant-immutability-lieutenant
+  validationActions:
+    - Deny

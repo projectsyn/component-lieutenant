@@ -39,6 +39,19 @@ local objects = [
     metadata+: {
       name: prefix + super.name,
     },
+    rules+: [
+      {
+        apiGroups: [
+          'syn.tools',
+        ],
+        resources: [
+          'clusters/gitrepo',
+        ],
+        verbs: [
+          'update',
+        ],
+      },
+    ],
   },
   role_binding {
     metadata+: {

@@ -63,3 +63,6 @@ parameters:
     auth_delegation: {}
 
     tenant_template: null
+
+    cluster_validate_update_policy:
+      enabled: true
