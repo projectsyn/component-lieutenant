@@ -40,7 +40,7 @@ spec:
               value: vault.todo
             - name: VAULT_LOGIN_METHOD
               value: oidc
-          image: docker.io/projectsyn/lieutenant-api:v0.13.0
+          image: docker.io/projectsyn/lieutenant-api:v0.13.1
           imagePullPolicy: Always
           livenessProbe:
             httpGet:
