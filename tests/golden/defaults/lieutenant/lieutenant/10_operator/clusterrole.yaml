@@ -83,3 +83,9 @@ rules:
       - get
       - list
       - watch
+  - apiGroups:
+      - syn.tools
+    resources:
+      - clusters/gitrepo
+    verbs:
+      - update
