@@ -14,6 +14,19 @@ parameters:
       - type: https
         source: ${lieutenant:operator:manifest_url}/crd/bases/syn.tools_tenanttemplates.yaml
         output_path: dependencies/lieutenant/manifests/crd/bases/${lieutenant:operator:manifest_version}/syn.tools_tenanttemplates.yaml
+      # policies
+      - type: https
+        source: ${lieutenant:operator:manifest_url}/crd/policy/cluster-deploy-key-validation.yaml
+        output_path: dependencies/lieutenant/manifests/crd/policy/${lieutenant:operator:manifest_version}/cluster-deploy-key-validation.yaml
+      - type: https
+        source: ${lieutenant:operator:manifest_url}/crd/policy/cluster-steward-deploy-key-write-access-validation.yaml
+        output_path: dependencies/lieutenant/manifests/crd/policy/${lieutenant:operator:manifest_version}/cluster-steward-deploy-key-write-access-validation.yaml
+      - type: https
+        source: ${lieutenant:operator:manifest_url}/crd/policy/cluster-sa-change-validation.yaml
+        output_path: dependencies/lieutenant/manifests/crd/policy/${lieutenant:operator:manifest_version}/cluster-sa-change-validation.yaml
+      - type: https
+        source: ${lieutenant:operator:manifest_url}/crd/policy/cluster-tenant-label.yaml
+        output_path: dependencies/lieutenant/manifests/crd/policy/${lieutenant:operator:manifest_version}/cluster-tenant-label.yaml
       # operator
       - type: https
         source: ${lieutenant:operator:manifest_url}/manager/manager.yaml
@@ -50,6 +63,7 @@ parameters:
         output_path: .
       - input_paths:
           - lieutenant/manifests/crd/bases/${lieutenant:operator:manifest_version}/
+          - lieutenant/manifests/crd/policy/${lieutenant:operator:manifest_version}/
         input_type: copy
         output_path: lieutenant/00_crds/
       - input_paths:
